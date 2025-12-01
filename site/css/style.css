@@ -1,0 +1,30 @@
+/* Estilos sencillos para el blog de Grafos */
+:root{--bg:#0f1720;--card:#0b1220;--accent:#66d9ef;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03)}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#031021 0%,#071226 100%);color:#e6eef6;margin:0;line-height:1.5}
+.container{max-width:900px;margin:24px auto;padding:16px}
+.site-header{background:linear-gradient(90deg,rgba(102,217,239,0.06),rgba(102,217,239,0.02));padding:26px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+.site-header h1{margin:0 0 6px;color:var(--accent);}
+.site-header p{margin:0;color:var(--muted)}
+nav{margin-top:12px}
+nav a{color:#cbeff6;margin-right:14px;text-decoration:none;font-weight:600}
+.welcome{background:var(--glass);padding:18px;border-radius:10px;margin-top:18px;border:1px solid rgba(255,255,255,0.03)}
+.posts-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.posts-overview article{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+h2,h3{color:#dff7ff}
+footer{border-top:1px solid rgba(255,255,255,0.02);padding:18px;margin-top:28px;color:var(--muted)}
+.post-content{background:#041025;padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+pre{background:#00121a;padding:10px;border-radius:6px;color:#bfefff;overflow:auto}
+.svg-graph{display:block;margin:14px auto;max-width:100%}
+.diagram-caption{color:var(--muted);font-size:0.95rem;margin-top:6px;text-align:center}
+.adj-matrix, .adj-list{display:block;margin:12px 0;padding:12px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(255,255,255,0.02)}
+.btn{display:inline-block;padding:8px 12px;border-radius:6px;background:rgba(102,217,239,0.06);border:1px solid rgba(102,217,239,0.09);color:var(--accent);text-decoration:none;margin-right:10px}
+.small{font-size:0.92rem;color:var(--muted)}
+
+/* demo visualization */
+.demo-area{display:flex;gap:18px;align-items:flex-start;padding:12px}
+.demo-graph{display:grid;gap:8px}
+.demo-node{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#083241;color:#dff7ff;border:2px solid rgba(255,255,255,0.03)}
+.demo-node.active{background:linear-gradient(90deg,#66d9ef,#7ee0ff);color:#02141a;transform:scale(1.12);box-shadow:0 6px 14px rgba(0,0,0,0.35)}
+.demo-log{min-width:120px;background:rgba(255,255,255,0.02);padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.02);color:#cee}
+@media (max-width:640px){.container{padding:14px}}

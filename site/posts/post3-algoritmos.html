@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BFS y DFS — Blog Grafos</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="small">← Volver</a>
+    <article class="post-content">
+      <h2>Algoritmos Fundamentales de Recorrido: BFS y DFS</h2>
+      <p>Los algoritmos de recorrido permiten visitar todos los vértices de un grafo usando reglas sistemáticas. Los dos más importantes son <strong>BFS</strong> (Breadth-First Search) y <strong>DFS</strong> (Depth-First Search).</p>
+
+      <h3>Búsqueda en Amplitud (BFS)</h3>
+      <p>BFS explora el grafo por capas, visitando todos los vecinos a distancia 1 desde la raíz antes de pasar a distancia 2, y así sucesivamente. Se implementa con una cola (queue) y su complejidad típica es O(V + E).</p>
+
+      <strong>Pseudocódigo BFS (versión simple):</strong>
+      <pre>BFS(G, s)
+  let queue = [s]
+  mark s as visited
+  while queue not empty:
+    v = queue.pop_front()
+    for each neighbor w of v:
+      if w not visited:
+        mark w visited
+        enqueue w
+</pre>
+
+      <h3>Búsqueda en Profundidad (DFS)</h3>
+      <p>DFS profundiza por un camino hasta que ya no puede continuar, y luego retrocede (backtracks). Se implementa recursivamente o con una pila (stack). Complejidad: O(V + E) también.</p>
+
+      <strong>Pseudocódigo DFS (recursivo):</strong>
+      <pre>DFS(G)
+  for each vertex v in G:
+    if not visited(v):
+      DFS_visit(v)
+
+DFS_visit(v):
+  mark v visited
+  for each neighbor u of v:
+    if not visited(u):
+      DFS_visit(u)
+</pre>
+
+      <h3>Comparación rápida</h3>
+      <ul>
+        <li><strong>BFS</strong> es útil para encontrar la distancia mínima (en número de aristas) entre la fuente y otros nodos en grafos no ponderados.</li>
+        <li><strong>DFS</strong> es útil para detectar componentes conectados, ciclos, y para problemas que requieren recorrido a profundidad como ordenar topológicamente (en DAGs con ajustes).</li>
+      </ul>
+
+      <h3>Ejemplo ilustrado</h3>
+      <p>Si se parte del nodo A en el grafo de ejemplo, BFS visita los nodos por capas (A → vecinos de A → vecinos de esos vecinos), mientras que DFS recorrerá uno de los caminos hasta su final antes de volver.</p>
+
+      <h4>Demo rápido — visualizando orden de visita</h4>
+      <p>Usa los botones para simular BFS o DFS en un pequeño grafo de ejemplo (nodos A,B,C,D).</p>
+
+      <div class="demo-area">
+        <div class="demo-graph" id="demo-graph-1" aria-hidden="false">
+          <div style="display:flex;gap:6px;justify-content:center;margin-bottom:8px">
+            <div class="demo-node" data-node="A">A</div>
+            <div class="demo-node" data-node="B">B</div>
+            <div class="demo-node" data-node="C">C</div>
+            <div class="demo-node" data-node="D">D</div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center">
+            <a class="btn run-bfs" data-start="A" data-target="demo-graph-1">Simular BFS</a>
+            <a class="btn run-dfs" data-start="A" data-target="demo-graph-1">Simular DFS</a>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
+          <div class="demo-log" style="min-width:160px;"><strong>Orden:</strong> <span class="demo-log-text"></span></div>
+          <div class="small">(Los nodos se resaltan en el orden de visita)</div>
+        </div>
+      </div>
+
+      <p class="small">Siguientes pasos sugeridos: implementar BFS/DFS en código (Python/JavaScript) y probar en grafos pequeños para visualizar el orden de visita.</p>
+    </article>
+  </div>
+</body>
+</html>

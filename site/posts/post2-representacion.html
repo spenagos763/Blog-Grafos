@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Representación de Grafos — Blog Grafos</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="small">← Volver</a>
+    <article class="post-content">
+      <h2>Representación de Grafos</h2>
+      <p>Para almacenar grafos en la memoria de un ordenador existen dos representaciones principales: <strong>lista de adyacencia</strong> y <strong>matriz de adyacencia</strong>. Cada una tiene ventajas y desventajas dependiendo del uso y la densidad del grafo.</p>
+
+      <h3>1) Lista de adyacencia</h3>
+      <p>Es una colección (por ejemplo, array o diccionario) donde cada vértice almacena una lista de sus vecinos. Es la representación preferida para grafos dispersos (pocos ejes comparados con n²) porque usa menos memoria.</p>
+
+      <div style="margin:10px 0 8px">
+        <a class="btn toggle-view" data-target="view-list">Ver Lista de adyacencia</a>
+        <a class="btn toggle-view" data-target="view-matrix">Ver Matriz de adyacencia</a>
+      </div>
+
+      <div id="view-list" class="view" style="display:block">
+        <div class="adj-list">
+          <strong>Ejemplo (grafo no dirigido):</strong>
+          <pre>Adj = {
+  A: [B, C],
+  B: [A, C, D],
+  C: [A, B, D],
+  D: [B, C]
+}</pre>
+        </div>
+      </div>
+
+      <div id="view-matrix" class="view" style="display:none">
+        <div class="adj-matrix">
+          <strong>Ejemplo (correspondiente al mismo grafo):</strong>
+          <pre>    A B C D
+A [ 0 1 1 0 ]
+B [ 1 0 1 1 ]
+C [ 1 1 0 1 ]
+D [ 0 1 1 0 ]</pre>
+        </div>
+      </div>
+
+      <h3>2) Matriz de adyacencia</h3>
+      <p>Es una matriz n × n donde la celda (i, j) indica si existe (y opcionalmente el peso) la arista entre el vértice i y j. Consulta de arista es O(1), pero usa O(n²) de espacio — ineficiente para grafos dispersos, razonable para grafos densos y algoritmos que requieren consultas rápidas.</p>
+
+      <div class="adj-matrix">
+        <strong>Ejemplo (correspondiente al mismo grafo):</strong>
+        <pre>    A B C D
+A [ 0 1 1 0 ]
+B [ 1 0 1 1 ]
+C [ 1 1 0 1 ]
+D [ 0 1 1 0 ]</pre>
+      </div>
+
+      <h3>Visual: mismo grafo — ambas representaciones</h3>
+      <svg class="svg-graph" viewBox="0 0 700 220" role="img" aria-label="Visual representaciones">
+        <!-- left: graph drawing -->
+        <g transform="translate(0,0)">
+          <circle cx="80" cy="100" r="16" fill="#0ea5b5"></circle>
+          <text x="80" y="104" text-anchor="middle" style="fill:#e6eef6;font-weight:700">A</text>
+          <circle cx="200" cy="30" r="16" fill="#0ea5b5"></circle>
+          <text x="200" y="34" text-anchor="middle" style="fill:#e6eef6;font-weight:700">B</text>
+          <circle cx="200" cy="170" r="16" fill="#0ea5b5"></circle>
+          <text x="200" y="174" text-anchor="middle" style="fill:#e6eef6;font-weight:700">C</text>
+          <circle cx="360" cy="100" r="16" fill="#0ea5b5"></circle>
+          <text x="360" y="104" text-anchor="middle" style="fill:#e6eef6;font-weight:700">D</text>
+          <line x1="96" y1="100" x2="184" y2="38" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.7"></line>
+          <line x1="96" y1="100" x2="184" y2="162" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.7"></line>
+          <line x1="216" y1="38" x2="344" y2="100" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.7"></line>
+          <line x1="216" y1="162" x2="344" y2="100" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.7"></line>
+        </g>
+        <!-- right: matrix representation -->
+        <g transform="translate(420,10)">
+          <text x="0" y="18" style="fill:#dff7ff;font-weight:700">Matriz (A,B,C,D)</text>
+          <rect x="0" y="24" width="216" height="100" fill="#041025" stroke="#072233" rx="6"></rect>
+          <text x="20" y="52" style="fill:#9aa4b2">    A  B  C  D</text>
+          <text x="20" y="76" style="fill:#cbeff6">A [ 0  1  1  0 ]</text>
+          <text x="20" y="100" style="fill:#cbeff6">B [ 1  0  1  1 ]</text>
+          <text x="20" y="124" style="fill:#cbeff6">C [ 1  1  0  1 ]</text>
+          <text x="20" y="148" style="fill:#cbeff6">D [ 0  1  1  0 ]</text>
+        </g>
+      </svg>
+
+      <p>En resumen: si tu grafo es disperso (pocos ejes) usa lista de adyacencia para ahorrar memoria; si necesitas consultas rápidas y el grafo es denso, la matriz de adyacencia puede ser más conveniente.</p>
+    </article>
+  </div>
+</body>
+</html>

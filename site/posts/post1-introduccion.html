@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Introducción a los Grafos — Blog Grafos</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="small">← Volver</a>
+    <article class="post-content">
+      <h2>Introducción a los Grafos: Nodos, Aristas y Tipos</h2>
+      <p>Un grafo es una estructura de datos usada para modelar relaciones entre objetos. Formalmente un grafo G se define como un par (V, E) donde <strong>V</strong> es el conjunto de vértices (o nodos) y <strong>E</strong> es el conjunto de aristas (o ejes) que conectan pares de vértices.</p>
+      <h3>Conceptos clave</h3>
+      <ul>
+        <li><strong>Vértices (Nodos):</strong> Representan las entidades o puntos en la estructura.</li>
+        <li><strong>Aristas (Ejes):</strong> Representan relaciones entre pares de nodos.</li>
+        <li><strong>Grado:</strong> Número de aristas incidentes en un vértice (en grafos no dirigidos).</li>
+      </ul>
+
+      <h3>Tipos de grafos</h3>
+      <ul>
+        <li><strong>Dirigido (digraph):</strong> Las aristas tienen dirección (u → v).</li>
+        <li><strong>No dirigido:</strong> Las aristas no tienen dirección — la relación es simétrica (u — v).</li>
+        <li><strong>Ponderado:</strong> Cada arista tiene un peso o costo asociado (por ejemplo, distancia, tiempo).</li>
+      </ul>
+
+      <h3>Ejemplo visual — grafo no dirigido con 5 nodos</h3>
+
+      <!-- Diagrama simple en SVG -->
+      <svg class="svg-graph" viewBox="0 0 480 240" role="img" aria-label="Grafo no dirigido de 5 nodos">
+        <defs>
+          <style>.node {fill:#0ea5b5; stroke:#0f1720; stroke-width:2px;} .label{fill:#e6eef6; font-size:12px; font-weight:700}</style>
+        </defs>
+        <!-- nodos -->
+        <circle class="node" cx="60" cy="120" r="20"></circle>
+        <text class="label" x="60" y="124" text-anchor="middle">A</text>
+        <circle class="node" cx="180" cy="40" r="20"></circle>
+        <text class="label" x="180" y="44" text-anchor="middle">B</text>
+        <circle class="node" cx="300" cy="120" r="20"></circle>
+        <text class="label" x="300" y="124" text-anchor="middle">C</text>
+        <circle class="node" cx="180" cy="200" r="20"></circle>
+        <text class="label" x="180" y="204" text-anchor="middle">D</text>
+        <circle class="node" cx="420" cy="60" r="20"></circle>
+        <text class="label" x="420" y="64" text-anchor="middle">E</text>
+        <!-- aristas -->
+        <line x1="80" y1="120" x2="160" y2="50" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.6"></line>
+        <line x1="80" y1="120" x2="280" y2="120" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.6"></line>
+        <line x1="200" y1="60" x2="280" y2="120" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.6"></line>
+        <line x1="200" y1="190" x2="280" y2="120" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.6"></line>
+        <line x1="320" y1="120" x2="400" y2="70" stroke="#85f3ff" stroke-width="3" stroke-opacity="0.6"></line>
+      </svg>
+      <p class="diagram-caption">Grafo no dirigido simple con 5 nodos — ejemplo para explicar nodos y aristas.</p>
+
+      <p>En posteriores posts veremos cómo representar este grafo en memoria (listas y matrices) y cómo recorrerlo con algoritmos como BFS y DFS.</p>
+      <hr>
+      <p class="small">Créditos: Diagrama simple inline SVG — editable. Puedes usar este gráfico para crear ejemplos manuales en tus prácticas.</p>
+    </article>
+  </div>
+</body>
+</html>
